@@ -1,0 +1,9 @@
+PySide6>=6.5.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Optional dependencies (uncomment if needed):
+# Pillow>=9.0.0        # Fast image header reading for import (fallback: OpenCV)
+# onnxruntime>=1.15.0  # YOLO ONNX model inference (used by ai/yolo.py)
+# ultralytics>=8.0.0   # YOLO model training (used by ai/trainer.py)
+# torch>=2.0.0         # PyTorch for model training (used by ai/trainer.py)

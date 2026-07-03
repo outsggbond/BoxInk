@@ -1,0 +1,8 @@
+{
+    "plugins": {
+        "示例插件": {
+            "enabled": true,
+            "priority": 0
+        }
+    }
+}
