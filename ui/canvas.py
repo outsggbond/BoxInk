@@ -58,6 +58,11 @@ from PySide6.QtGui import (
     QFont, QFontDatabase, QPainterPath,
 )
 from PySide6.QtWidgets import QGraphicsDropShadowEffect
+try:
+    from shiboken6 import isValid
+except ImportError:  # pragma: no cover
+    def isValid(obj):
+        return obj is not None
 from utils.constants import HANDLE_SIZE, HANDLE_HALF
 
 
@@ -2225,15 +2230,17 @@ class AnnotationCanvas(QGraphicsView):
         self._crosshair_v.setZValue(10)
 
     def _remove_crosshair(self) -> None:
-        """移除十字准星."""
-        if self._crosshair_h is not None:
-            if self._crosshair_h.scene():
-                self._scene.removeItem(self._crosshair_h)
-            self._crosshair_h = None
-        if self._crosshair_v is not None:
-            if self._crosshair_v.scene():
-                self._scene.removeItem(self._crosshair_v)
-            self._crosshair_v = None
+        """移除十字准星，避免访问已销毁的 C++ 对象."""
+        for attr in ("_crosshair_h", "_crosshair_v"):
+            item = getattr(self, attr, None)
+            if item is not None:
+                try:
+                    if isValid(item) and item.scene() is not None:
+                        item.scene().removeItem(item)
+                except RuntimeError:
+                    pass
+                finally:
+                    setattr(self, attr, None)
 
     # ── V1.4 聚焦选中标注框 ─────────────────────────
 
